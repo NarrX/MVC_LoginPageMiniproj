@@ -1,7 +1,13 @@
+using Microsoft.EntityFrameworkCore;
+using LoginCrudApp.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// Register SQLite Database
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlite("Data Source=users.db"));
 
 var app = builder.Build();
 

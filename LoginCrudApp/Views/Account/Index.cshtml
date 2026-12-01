@@ -1,0 +1,45 @@
+@model IEnumerable<LoginCrudApp.Models.UserAccount>
+
+<div class="container mt-4" style="max-width: 600px;">
+    <h2>Login Form (CRUD Demo)</h2>
+
+    <form asp-action="Create" method="post" class="card p-3 mb-4">
+        <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input name="Username" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input name="Password" type="password" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Submit / Save to DB</button>
+    </form>
+
+    <h4>Saved Entries</h4>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Password</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Username</td>
+                    <td>@item.Password</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
