@@ -13,5 +13,7 @@ namespace LoginCrudApp.Models
 
         [Required]
         public string Password {get; set; } = string.Empty;
+
+        public int StoredNum {get; set;} = -1;
     }
 }

@@ -21,7 +21,14 @@ namespace LoginCrudApp.Controllers
             return View(users);
         }
 
-        // CREATE: Save form submission to SQLite
+        //CREATE (GET): Show Create Page
+        [HttpGet]
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        // CREATE (POST): Save Form submission to SQLite
         [HttpPost]
         public async Task<IActionResult> Create(Account user)
         {
@@ -30,10 +37,11 @@ namespace LoginCrudApp.Controllers
                 _context.Accounts.Add(user);
                 await _context.SaveChangesAsync();
             }
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction("Index", "Dashboard");
         }
 
         // UPDATE: Load edit form
+        [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
             var user = await _context.Accounts.FindAsync(id);
@@ -49,7 +57,7 @@ namespace LoginCrudApp.Controllers
             {
                 _context.Update(user);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction("Index", "Dashboard");
             }
             return View(user);
         }
@@ -64,6 +72,52 @@ namespace LoginCrudApp.Controllers
                 _context.Accounts.Remove(user);
                 await _context.SaveChangesAsync();
             }
+            return RedirectToAction("Index", "Dashboard");
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> LoginCheck(string? username, string? password)
+        {
+            bool isValidLogin = false;
+            int? FoundNumber = null;
+
+            if (!string.IsNullOrWhiteSpace(username) && (!string.IsNullOrWhiteSpace(password))){
+                var account = await _context.Accounts
+                .FirstOrDefaultAsync(a => a.Username == username && a.Password == password);
+
+                if (account != null){
+                    isValidLogin = true;
+                    FoundNumber = account.StoredNum;
+
+                    HttpContext.Session.SetString("LoggedInUser", account.Username);
+                    return RedirectToAction("Index","Dashboard");
+                }
+            }
+
+            ViewBag.isValidLogin = isValidLogin;
+
+            return View("Index");
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> Dashboard()
+        {
+            var userName = HttpContext.Session.GetString("LoggedInUser");
+            if (string.IsNullOrEmpty(userName)){
+                return RedirectToAction(nameof(Index));
+            }
+
+            ViewBag.LoggedInUser = userName;
+
+            var accounts = await _context.Accounts.ToListAsync();
+            return View(accounts);
+        }
+
+        [HttpPost]
+        public IActionResult Logout()
+        {
+            HttpContext.Session.Clear();
             return RedirectToAction(nameof(Index));
         }
     }

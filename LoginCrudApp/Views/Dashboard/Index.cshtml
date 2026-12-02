@@ -1,0 +1,40 @@
+@model IEnumerable<LoginCrudApp.Models.Account>
+@using Microsoft.AspNetCore.Http
+
+<div class="container mt-4" style="max-width: 600px;">
+    <h2>Hello @Context.Session.GetString("LoggedInUser"),</h2>
+
+    
+    <h4>Saved Entries</h4>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Password</th>
+                <th>Number</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Username</td>
+                    <td>@item.Password</td>
+                    <td>@item.StoredNum</td>
+                    <td>
+                        <a asp-controller="Account" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                        <form asp-controller="Account" asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            
+            <a asp-controller="Account" asp-action="Create" class="btn btn-sm btn-primary">Add New</a>
+            
+        </tbody>
+    </table>
+</div>
