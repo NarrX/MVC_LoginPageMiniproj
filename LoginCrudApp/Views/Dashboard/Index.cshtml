@@ -4,6 +4,8 @@
 <div class="container mt-4" style="max-width: 600px;">
     <h2>Hello @Context.Session.GetString("LoggedInUser"),</h2>
 
+    <a asp-controller="Account" asp-action="Create" class="btn btn-sm btn-primary">Add New</a>
+
     
     <h4>Saved Entries</h4>
     <table class="table table-bordered">
@@ -33,8 +35,30 @@
                 </tr>
             }
             
-            <a asp-controller="Account" asp-action="Create" class="btn btn-sm btn-primary">Add New</a>
             
         </tbody>
     </table>
+
+    @if (TempData["UploadError"] != null){
+        <div class = "alert alert-danger">@TempData["UploadError"]</div>
+    }
+
+    @if (TempData["Uploadsuccess"] != null){
+        <div class = "alert alert-success">@TempData["UploadSuccess"]</div>
+    }
+
+    <form asp-controller="Account" asp-action="UploadExcel" method="post" enctype="multipart/form-data" class="mb-3">
+        @Html.AntiForgeryToken()
+        <div class="input-group">
+            <input type="file" name="excelFile" accept=".xlsx" class="form-control" required />
+            <button type="submit" class="btn btn-sm btn-primary">Upload Excel</button>
+        </div>
+    </form>
+
+
+
+    <a asp-controller="Account" asp-action="DownloadExcel" class="btn btn-sm btn-outline">Download as Excel</a>
+
+    <a asp-controller="Account" asp-action="Logout" class="btn btn-sm btn-warning">Logout</a>
+
 </div>

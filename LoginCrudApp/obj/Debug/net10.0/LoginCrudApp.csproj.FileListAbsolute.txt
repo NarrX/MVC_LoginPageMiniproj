@@ -212,3 +212,11 @@
 /workspaces/MVC_LoginPageMiniproj/LoginCrudApp/obj/Debug/net10.0/LoginCrudApp.pdb
 /workspaces/MVC_LoginPageMiniproj/LoginCrudApp/obj/Debug/net10.0/LoginCrudApp.genruntimeconfig.cache
 /workspaces/MVC_LoginPageMiniproj/LoginCrudApp/obj/Debug/net10.0/ref/LoginCrudApp.dll
+/workspaces/MVC_LoginPageMiniproj/LoginCrudApp/bin/Debug/net10.0/ClosedXML.dll
+/workspaces/MVC_LoginPageMiniproj/LoginCrudApp/bin/Debug/net10.0/ClosedXML.Parser.dll
+/workspaces/MVC_LoginPageMiniproj/LoginCrudApp/bin/Debug/net10.0/DocumentFormat.OpenXml.dll
+/workspaces/MVC_LoginPageMiniproj/LoginCrudApp/bin/Debug/net10.0/DocumentFormat.OpenXml.Framework.dll
+/workspaces/MVC_LoginPageMiniproj/LoginCrudApp/bin/Debug/net10.0/ExcelNumberFormat.dll
+/workspaces/MVC_LoginPageMiniproj/LoginCrudApp/bin/Debug/net10.0/RBush.dll
+/workspaces/MVC_LoginPageMiniproj/LoginCrudApp/bin/Debug/net10.0/SixLabors.Fonts.dll
+/workspaces/MVC_LoginPageMiniproj/LoginCrudApp/bin/Debug/net10.0/System.IO.Packaging.dll
