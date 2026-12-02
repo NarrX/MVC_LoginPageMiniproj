@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LoginCrudApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fc3eb511e694671852ebe6e39356d23ccfde5fad")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3080441b1b2267df7f75a86ac175a57357381c51")]
 [assembly: System.Reflection.AssemblyProductAttribute("LoginCrudApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LoginCrudApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

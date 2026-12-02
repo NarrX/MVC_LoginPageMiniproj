@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using LoginCrudApp.Data;
 using LoginCrudApp.Models;
+using ClosedXML.Excel;
 
 namespace LoginCrudApp.Controllers
 {
@@ -118,7 +119,47 @@ namespace LoginCrudApp.Controllers
         public IActionResult Logout()
         {
             HttpContext.Session.Clear();
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction("Index","Account");
+        }
+
+
+
+
+
+        [HttpGet]
+        public async Task<IActionResult> DownloadExcel()
+        {
+            var accounts = await _context.Accounts.OrderBy (a =>a.Id).ToListAsync();
+
+            using var workbook = new XLWorkbook();
+            var worksheet = workbook.Worksheets.Add("Accounts");
+
+            worksheet.Cell(1,1).Value = "Id";
+            worksheet.Cell(1,2).Value = "Username";
+            worksheet.Cell(1,3).Value = "Password";
+            worksheet.Cell(1,4).Value = "StoredNum";
+
+            var StartingRow = 2;
+
+            foreach (var account in accounts){
+                worksheet.Cell(StartingRow,1).Value = account.Id;
+                worksheet.Cell(StartingRow,2).Value = account.Username;
+                worksheet.Cell(StartingRow,3).Value = account.Password;
+                worksheet.Cell(StartingRow,4).Value = account.StoredNum;
+
+                StartingRow++;
+            }
+
+            using var stream = new MemoryStream();
+            workbook.SaveAs(stream);
+
+            return File(stream.ToArray(),"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","accounts.xlsx");
+            
+
+
         }
     }
 }
+
+
+
