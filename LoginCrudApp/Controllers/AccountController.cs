@@ -33,10 +33,25 @@ namespace LoginCrudApp.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(Account user)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
+            {
+                TempData["CrudStatus"] = "error";
+                TempData["CrudMessage"] = "Failed to create account. please check your input fields.";
+                return RedirectToAction("Index", "Dashboard");
+            }
+        
+            try
             {
                 _context.Accounts.Add(user);
                 await _context.SaveChangesAsync();
+
+                TempData["CrudStatus"] = "success";
+                TempData["CrudMessage"] = "Account created successfully.";
+            }
+            catch (Exception)
+            {
+                TempData["CrudStatus"] = "error";
+                TempData["CrudMessage"] = "Failed to create account due to a database error.";
             }
             return RedirectToAction("Index", "Dashboard");
         }
@@ -73,7 +88,7 @@ namespace LoginCrudApp.Controllers
                 TempData["CrudStatus"] = "error";
                 TempData["CrudMessage"] = "Failed to update account due to a database error.";
             }
-            return View(user);
+            return RedirectToAction("Index","Dashboard");
         }
 
         // DELETE: Remove entry
