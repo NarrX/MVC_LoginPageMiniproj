@@ -230,7 +230,7 @@ namespace LoginCrudApp.Controllers
             }
 
 
-            List<Account> UploadedAccounts = new List<Account>();
+            var RowsToUpload = new List<(int Id, string Username, string Password, int StoredNum)>();
 
             try
             {
@@ -268,10 +268,16 @@ namespace LoginCrudApp.Controllers
 
                 foreach (var row in worksheet.RowsUsed().Skip(1))
                 {
-                    var idCell = row.Cell(columnMap["Id"]);
+                    var idText = row.Cell(columnMap["Id"]).GetString().Trim();
                     var username = row.Cell(columnMap["Username"]).GetString().Trim();
                     var password = row.Cell(columnMap["Password"]).GetString().Trim();
                     var storedNum_asText = row.Cell(columnMap["StoredNum"]).GetString().Trim();
+
+                    if (!int.TryParse(idText, out int id))
+                    {
+                        TempData["UploadError"] = $"Invalid Id '{idText}' on row {row.RowNumber()}.";
+                        return RedirectToAction("Index", "Dashboard");
+                    }
 
                     if (!int.TryParse(storedNum_asText, out int storedNum))
                     {
@@ -279,10 +285,10 @@ namespace LoginCrudApp.Controllers
                         return RedirectToAction("Index", "Dashboard");
                     }
 
-                    UploadedAccounts.Add(new Account { Username = username, Password = password, StoredNum = storedNum });
+                    RowsToUpload.Add((id, username, password, storedNum ));
                 }
 
-                if (UploadedAccounts.Count <= 0)
+                if (RowsToUpload.Count <= 0)
                 {
                     TempData["UploadError"] = "No valid account rows were found in the Excel file.";
                     return RedirectToAction("Index", "Dashboard");
@@ -297,17 +303,67 @@ namespace LoginCrudApp.Controllers
 
 
             //replacing table
+            // await using var transaction = await _context.Database.BeginTransactionAsync();
+            // try
+            // {
+            //     var oldAccounts = await _context.Accounts.ToListAsync();
+            //     _context.Accounts.RemoveRange(oldAccounts);
+            //     await _context.Accounts.AddRangeAsync(UploadedAccounts);
+            //     await _context.SaveChangesAsync();
+            //     await transaction.CommitAsync();
+
+            //     TempData["UploadSuccess"] = $"Replaced accounts table with {UploadedAccounts.Count} rows";
+            // }
+
+
+            //updating table
+            int UpdatedCount = 0;
+            int NewCount = 0;
+
             await using var transaction = await _context.Database.BeginTransactionAsync();
             try
             {
-                var oldAccounts = await _context.Accounts.ToListAsync();
-                _context.Accounts.RemoveRange(oldAccounts);
-                await _context.Accounts.AddRangeAsync(UploadedAccounts);
+
+                foreach (var item in RowsToUpload)
+                {
+                    Account? existing = await _context.Accounts
+                        .FirstOrDefaultAsync(a => a.Id == item.Id);
+
+                    if (existing != null)
+                    {
+                        bool isUnchanged =
+                            existing.Username == item.Username &&
+                            existing.Password == item.Password &&
+                            existing.StoredNum == item.StoredNum;
+
+                        if (isUnchanged){ continue;}
+
+                        existing.Username = item.Username;
+                        existing.Password = item.Password;
+                        existing.StoredNum = item.StoredNum;
+                        UpdatedCount++;
+                    }
+                    else
+                    {
+                        var newAccount = new Account
+                        {
+                            Id = item.Id,
+                            Username = item.Username,
+                            Password = item.Password,
+                            StoredNum = item.StoredNum
+                        };
+
+                        _context.Accounts.Add(newAccount);
+                        NewCount++;
+                    }
+                }
+
                 await _context.SaveChangesAsync();
                 await transaction.CommitAsync();
 
-                TempData["UploadSuccess"] = $"Replaced accounts table with {UploadedAccounts.Count} rows";
+                TempData["UploadSuccess"] = $"Updated {UpdatedCount} accounts, Created {NewCount} accounts";
             }
+
             catch (Exception)
             {
                 await transaction.RollbackAsync();

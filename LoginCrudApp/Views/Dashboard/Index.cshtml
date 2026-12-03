@@ -4,8 +4,14 @@
 <div class="container mt-4" style="max-width: 600px;">
     <h1>Hello @Context.Session.GetString("LoggedInUser"),</h1>
 
-    
-    <h4>Saved Entries</h4>
+    <div class="d-flex gap-3">
+        <div class= "flex-fill d-flex justify-content-start align-items-center">
+            <h4>Saved Entries</h4>
+        </div>
+        <div class="flex-fill d-flex justify-content-end align-items-center">
+            <a asp-controller="Account" asp-action="Create" class="btn btn-sm btn-primary">Add New</a>
+        </div>
+    </div>
     <table class="table table-bordered">
         <thead>
             <tr>
@@ -45,8 +51,10 @@
         <div class = "alert alert-success">@TempData["UploadSuccess"]</div>
     }
 
+    <h3 style="margin-top: 30px; margin-bottom: 30px;" class="justify-content-center">Modify via Excel</h3>
+
     <div class="d-flex flex-column align-items-center gap-2 mt-3">
-        <a asp-controller="Account" asp-action="Create" class="btn btn-sm btn-primary">Add New</a>
+
 
         <form asp-controller="Account" asp-action="UploadExcel" method="post" enctype="multipart/form-data" class="mb-0 w-100">
             @Html.AntiForgeryToken()
@@ -62,12 +70,6 @@
                 </div>
             </div>
         </form>
-        <div>
-            <form asp-controller="Account" asp-action="Logout" method="post">
-                @Html.AntiForgeryToken()
-                <button type="submit" class="btn btn-sm btn-warning">Logout</button>
-            </form>
-        </div>
     </div>
 
 </div>
