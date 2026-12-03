@@ -27,5 +27,23 @@ namespace LoginCrudApp.Controllers
             var accounts = await _context.Accounts.ToListAsync();
             return View(accounts);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> To_ViewLogin()
+        {
+            var userName = HttpContext.Session.GetString("LoggedInUser");
+            if (string.IsNullOrEmpty(userName))
+            {
+                return RedirectToAction("Index", "Account");
+            }
+
+            ViewBag.LoggedInUser = userName;
+
+            var accounts = await _context.Accounts.ToListAsync();
+            return RedirectToAction("Index","ViewLogin");
+
+        }
+
+
     }
 }

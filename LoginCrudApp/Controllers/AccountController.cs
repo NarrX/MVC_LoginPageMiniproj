@@ -321,16 +321,19 @@ namespace LoginCrudApp.Controllers
             int NewCount = 0;
 
             await using var transaction = await _context.Database.BeginTransactionAsync();
+            var existingAccounts = (await _context.Accounts
+                    .FromSqlRaw("EXEC dbo.usp_GetAllAccounts")
+                    .ToListAsync())
+                .ToDictionary(a => a.Id);
+
             await _context.Database.ExecuteSqlRawAsync("SET IDENTITY_INSERT dbo.Accounts ON;");
             try
             {
 
                 foreach (var item in RowsToUpload)
                 {
-                    Account? existing = await _context.Accounts
-                        .FirstOrDefaultAsync(a => a.Id == item.Id);
 
-                    if (existing != null)
+                    if (existingAccounts.TryGetValue(item.Id, out var existing))
                     {
                         bool isUnchanged =
                             existing.Username == item.Username &&
@@ -355,6 +358,7 @@ namespace LoginCrudApp.Controllers
                         };
 
                         _context.Accounts.Add(newAccount);
+                        existingAccounts[item.Id] = newAccount;
                         NewCount++;
                     }
                 }
