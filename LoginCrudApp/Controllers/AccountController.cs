@@ -69,7 +69,7 @@ namespace LoginCrudApp.Controllers
         [HttpPost]
         public async Task<IActionResult> Edit(Account user)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
                 TempData["CrudStatus"] = "error";
                 TempData["CrudMessage"] = "Failed to update account. please check your input fields.";
@@ -321,6 +321,7 @@ namespace LoginCrudApp.Controllers
             int NewCount = 0;
 
             await using var transaction = await _context.Database.BeginTransactionAsync();
+            await _context.Database.ExecuteSqlRawAsync("SET IDENTITY_INSERT dbo.Accounts ON;");
             try
             {
 
@@ -359,13 +360,16 @@ namespace LoginCrudApp.Controllers
                 }
 
                 await _context.SaveChangesAsync();
+                await _context.Database.ExecuteSqlRawAsync("SET IDENTITY_INSERT dbo.Accounts OFF;");
                 await transaction.CommitAsync();
+                
 
                 TempData["UploadSuccess"] = $"Updated {UpdatedCount} accounts, Created {NewCount} accounts";
             }
 
             catch (Exception)
             {
+                await _context.Database.ExecuteSqlRawAsync("SET IDENTITY_INSERT dbo.Accounts OFF;");
                 await transaction.RollbackAsync();
                 TempData["UploadError"] = "Failed to save imported accounts; existing records were preserved.";
             }
