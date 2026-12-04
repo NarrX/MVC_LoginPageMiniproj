@@ -1,0 +1,76 @@
+@model IEnumerable<LoginCrudApp.Models.AccountInfoView>
+@using Microsoft.AspNetCore.Http
+
+<div class="container mt-4" style="max-width: 600px;">
+
+<h4>Account Info</h4>
+
+
+    <div class="d-flex gap-3">
+
+        <div class="flex-fill d-flex justify-content-end align-items-center">
+            <a asp-controller="AccountInfo" asp-action="Create" class="btn btn-sm btn-primary " style="margin: 20px">Add New Info</a>
+        </div>
+    </div>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>AccountID</th>
+                <th>Username</th>
+                <th>Entry Name</th>
+                <th>Address</th>
+                <th>Phone Number</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.AccountId</td>
+                    <td>@item.Username</td>
+                    <td>@item.EntryName</td>
+                    <td>@item.Address</td>
+                    <td>@item.PhoneNum</td>
+                    <td>
+                        <a asp-controller="AccountInfo" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                        <form asp-controller="AccountInfo" asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            
+            
+        </tbody>
+    </table>
+
+    @if (TempData["UploadError"] != null){
+        <div class = "alert alert-danger">@TempData["UploadError"]</div>
+    }
+
+    @if (TempData["Uploadsuccess"] != null){
+        <div class = "alert alert-success">@TempData["UploadSuccess"]</div>
+    }
+
+    
+</div>
+
+
+
+@if (TempData["CrudMessage"] != null)
+{
+    var statusText = string.Equals(TempData["CrudStatus"]?.ToString(), "success")
+        ? "Success"
+        : "Error";
+    var alertClass = statusText == "Success" ? "alert-success" : "alert-danger";
+
+    <div class="alert @alertClass alert-dismissible fade show rounded-0 position-fixed top-0 start-50 translate-middle-x m-2 shadow"
+         style="z-index: 1080; min-width: 280px; max-width: 90vw;"
+         role="alert">
+        @statusText: @TempData["CrudMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}

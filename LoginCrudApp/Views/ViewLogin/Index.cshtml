@@ -1,4 +1,4 @@
-@model IEnumerable<LoginCrudApp.Models.Account>
+@model IEnumerable<LoginCrudApp.Models.AccountSummaryView>
 @using Microsoft.AspNetCore.Http
 
 <div class="container mt-4" style="max-width: 600px;">
@@ -7,7 +7,7 @@
     <div class="d-flex gap-3">
 
         <div class="flex-fill d-flex justify-content-end align-items-center">
-            <a asp-controller="Account" asp-action="Create" class="btn btn-sm btn-primary">Add New</a>
+            <a asp-controller="Account" asp-action="Create" class="btn btn-sm btn-primary" style="margin: 20px">Add New</a>
         </div>
     </div>
     <table class="table table-bordered">
@@ -17,6 +17,7 @@
                 <th>Username</th>
                 <th>Password</th>
                 <th>Number</th>
+                <th>StartsWithLetter?</th>
                 <th>Actions</th>
             </tr>
         </thead>
@@ -28,6 +29,7 @@
                     <td>@item.Username</td>
                     <td>@item.Password</td>
                     <td>@item.StoredNum</td>
+                    <td>@(item.FirstCharCheck ? "Yes" : "No")</td>
                     <td>
                         <a asp-controller="Account" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
                         <form asp-controller="Account" asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline;">

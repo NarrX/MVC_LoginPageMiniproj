@@ -17,7 +17,7 @@ namespace LoginCrudApp.Controllers
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-                       var userName = HttpContext.Session.GetString("LoggedInUser");
+            var userName = HttpContext.Session.GetString("LoggedInUser");
             if (string.IsNullOrEmpty(userName))
             {
                 return RedirectToAction("Index", "Account");
@@ -25,9 +25,10 @@ namespace LoginCrudApp.Controllers
 
             ViewBag.LoggedInUser = userName;
 
-            var accounts = await _context.Accounts.ToListAsync();
-            return View(accounts);
+            var summaries = await _context.AccountSummaries.AsNoTracking().OrderBy(s => s.Id).ToListAsync();
+            return View(summaries);
         }
+
     }
 
 }

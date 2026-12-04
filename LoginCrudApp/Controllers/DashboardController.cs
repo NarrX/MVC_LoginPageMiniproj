@@ -45,5 +45,22 @@ namespace LoginCrudApp.Controllers
         }
 
 
+        [HttpGet]
+        public async Task<IActionResult> To_AccountInfo()
+        {
+            var userName = HttpContext.Session.GetString("LoggedInUser");
+            if (string.IsNullOrEmpty(userName))
+            {
+                return RedirectToAction("Index", "Account");
+            }
+
+            ViewBag.LoggedInUser = userName;
+
+            var accounts = await _context.Accounts.ToListAsync();
+            return RedirectToAction("Index","AccountInfo");
+
+        }
+
+
     }
 }

@@ -37,7 +37,7 @@ namespace LoginCrudApp.Controllers
             {
                 TempData["CrudStatus"] = "error";
                 TempData["CrudMessage"] = "Failed to create account. please check your input fields.";
-                return RedirectToAction("Index", "Dashboard");
+                return RedirectToAction("Index", "ViewLogin");
             }
         
             try
@@ -53,7 +53,7 @@ namespace LoginCrudApp.Controllers
                 TempData["CrudStatus"] = "error";
                 TempData["CrudMessage"] = "Failed to create account due to a database error.";
             }
-            return RedirectToAction("Index", "Dashboard");
+            return RedirectToAction("Index", "ViewLogin");
         }
 
         // UPDATE: Load edit form
@@ -88,7 +88,7 @@ namespace LoginCrudApp.Controllers
                 TempData["CrudStatus"] = "error";
                 TempData["CrudMessage"] = "Failed to update account due to a database error.";
             }
-            return RedirectToAction("Index","Dashboard");
+            return RedirectToAction("Index", "ViewLogin");
         }
 
         // DELETE: Remove entry
@@ -102,7 +102,7 @@ namespace LoginCrudApp.Controllers
                 {
                     TempData["CrudStatus"] = "error";
                     TempData["CrudMessage"] = "Delete failed: account was not found.";
-                    return RedirectToAction("Index", "Dashboard");
+                    return RedirectToAction("Index", "ViewLogin");
                 }
 
 
@@ -120,7 +120,7 @@ namespace LoginCrudApp.Controllers
                 TempData["CrudStatus"] = "error";
                 TempData["CrudMessage"] = "Failed to delete account due to a database error.";
             }
-            return RedirectToAction("Index", "Dashboard");
+            return RedirectToAction("Index", "ViewLogin");
         }
 
         [HttpPost]
@@ -220,13 +220,13 @@ namespace LoginCrudApp.Controllers
             if (excelFile == null || excelFile.Length == 0)
             {
                 TempData["UploadError"] = "Please choose a non-empty .xlsx file.";
-                return RedirectToAction("Index", "Dashboard");
+                return RedirectToAction("Index", "ViewLogin");
             }
 
             if (!string.Equals(Path.GetExtension(excelFile.FileName), ".xlsx"))
             {
                 TempData["UploadError"] = "Invalid file format. Please upload a .xlsx file.";
-                return RedirectToAction("Index", "Dashboard");
+                return RedirectToAction("Index", "ViewLogin");
             }
 
 
@@ -244,7 +244,7 @@ namespace LoginCrudApp.Controllers
                 if (headerRow == null)
                 {
                     TempData["UploadError"] = "The Excel worksheet is empty.";
-                    return RedirectToAction("Index", "Dashboard");
+                    return RedirectToAction("Index", "ViewLogin");
                 }
 
                 foreach (var cell in headerRow.CellsUsed())
@@ -262,7 +262,7 @@ namespace LoginCrudApp.Controllers
                 if (missingColumns.Count > 0)
                 {
                     TempData["UploadError"] = $"Missing required columns: {string.Join(", ", missingColumns)}";
-                    return RedirectToAction("Index", "Dashboard");
+                    return RedirectToAction("Index", "ViewLogin");
                 }
 
 
@@ -276,13 +276,13 @@ namespace LoginCrudApp.Controllers
                     if (!int.TryParse(idText, out int id))
                     {
                         TempData["UploadError"] = $"Invalid Id '{idText}' on row {row.RowNumber()}.";
-                        return RedirectToAction("Index", "Dashboard");
+                        return RedirectToAction("Index", "ViewLogin");
                     }
 
                     if (!int.TryParse(storedNum_asText, out int storedNum))
                     {
                         TempData["UploadError"] = $"Invalid StoredNum '{storedNum_asText}' on row {row.RowNumber()}.";
-                        return RedirectToAction("Index", "Dashboard");
+                        return RedirectToAction("Index", "ViewLogin");
                     }
 
                     RowsToUpload.Add((id, username, password, storedNum ));
@@ -291,14 +291,14 @@ namespace LoginCrudApp.Controllers
                 if (RowsToUpload.Count <= 0)
                 {
                     TempData["UploadError"] = "No valid account rows were found in the Excel file.";
-                    return RedirectToAction("Index", "Dashboard");
+                    return RedirectToAction("Index", "ViewLogin");
                 }
             }
 
             catch (Exception)
             {
                 TempData["UploadError"] = "Could not open file as a valid .xlsx workbook.";
-                return RedirectToAction("Index", "Dashboard");
+                return RedirectToAction("Index", "ViewLogin");
             }
 
 
@@ -377,7 +377,7 @@ namespace LoginCrudApp.Controllers
                 await transaction.RollbackAsync();
                 TempData["UploadError"] = "Failed to save imported accounts; existing records were preserved.";
             }
-            return RedirectToAction("Index", "Dashboard");
+            return RedirectToAction("Index", "ViewLogin");
         }
     }
 }

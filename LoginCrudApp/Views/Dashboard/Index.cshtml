@@ -5,15 +5,18 @@
     <h1>Hello @Context.Session.GetString("LoggedInUser"),</h1>
 
     <div class="d-flex gap-3">
-        <div class= "flex-fill d-flex justify-content-start align-items-center">
-            <h4>Saved Entries</h4>
-        </div>
-        <div class="flex-fill d-flex justify-content-end align-items-center">
-            <a asp-controller="Account" asp-action="Create" class="btn btn-sm btn-primary">Add New</a>
-            <a asp-controller="Dashboard" asp-action="To_ViewLogin" class="btn btn-sm btn-primary">Login view</a>
+
+        <div class="flex-fill d-flex justify-content-center align-items-center">
+            <!-- <a asp-controller="Account" asp-action="Create" class="btn btn-sm btn-primary">Add New</a> -->
+            <div style="padding: 20px">
+                <a asp-controller="Dashboard" asp-action="To_ViewLogin" class="btn btn-sm btn-primary">Login view</a>
+            </div>
+            <div style="padding: 20px">
+            <a asp-controller="Dashboard" asp-action="To_AccountInfo" class="btn btn-sm btn-primary">Account Additional Info</a>
+            </div>
         </div>
     </div>
-    <table class="table table-bordered">
+    <!-- <table class="table table-bordered">
         <thead>
             <tr>
                 <th>ID</th>
@@ -42,7 +45,7 @@
             
             
         </tbody>
-    </table>
+    </table> -->
 
     @if (TempData["UploadError"] != null){
         <div class = "alert alert-danger">@TempData["UploadError"]</div>
@@ -52,7 +55,7 @@
         <div class = "alert alert-success">@TempData["UploadSuccess"]</div>
     }
 
-    <h3 style="margin-top: 30px; margin-bottom: 30px;" class="justify-content-center">Modify via Excel</h3>
+    <!-- <h3 style="margin-top: 30px; margin-bottom: 30px;" class="justify-content-center">Modify via Excel</h3>
 
     <div class="d-flex flex-column align-items-center gap-2 mt-3">
 
@@ -71,7 +74,7 @@
                 </div>
             </div>
         </form>
-    </div>
+    </div> -->
 
 </div>
 
