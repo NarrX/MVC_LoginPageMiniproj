@@ -34,11 +34,9 @@ namespace LoginCrudApp.Controllers
         public async Task<IActionResult> Create(Account user)
         {
             if (!ModelState.IsValid)
-            {
-                TempData["CrudStatus"] = "error";
-                TempData["CrudMessage"] = "Failed to create account. please check your input fields.";
-                return RedirectToAction("Index", "ViewLogin");
-            }
+                {
+                    return View(user);
+                }
         
             try
             {
@@ -70,10 +68,9 @@ namespace LoginCrudApp.Controllers
         public async Task<IActionResult> Edit(Account user)
         {
             if (!ModelState.IsValid)
-            {
-                TempData["CrudStatus"] = "error";
-                TempData["CrudMessage"] = "Failed to update account. please check your input fields.";
-            }
+                {
+                    return View(user);
+                }
 
             try
             {

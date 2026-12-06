@@ -6,16 +6,20 @@
         <div class="mb-3">
             <label class="form-label">Username</label>
             <input asp-for="Username" class="form-control" required />
+            <span asp-validation-for="Username" class="text-danger"></span>
         </div>
         <div class="mb-3">
             <label class="form-label">Password</label>
             <input asp-for="Password" type="password" class="form-control" required />
+            <span asp-validation-for="Password" class="text-danger"></span>
+
         </div>
         <div class="mb-3">
             <label class="form-label">Number Value</label>
             <input asp-for="StoredNum" class="form-control" required />
+            <span asp-validation-for="StoredNum" class="text-danger"></span>
         </div>
         <button type="submit" class="btn btn-success">Create</button>
-        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        <a asp-controller="Dashboard" asp-action="Index" class="btn btn-secondary">Cancel</a>
     </form>
 </div>

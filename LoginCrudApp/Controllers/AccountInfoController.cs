@@ -48,8 +48,6 @@ namespace LoginCrudApp.Controllers
 
             if (!ModelState.IsValid)
             {
-                TempData["CrudStatus"] = "error";
-                TempData["CrudMessage"] = "Please check the input fields and valid Account ID.";
                 return View(model);
             }
 
