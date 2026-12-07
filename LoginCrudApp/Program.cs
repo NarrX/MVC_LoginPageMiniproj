@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using LoginCrudApp.Data; // Adjust to match your actual DbContext namespace
+using LoginCrudApp.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,6 +8,8 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddSession();
+
+builder.Services.AddHostedService<DailyRandomEntryService>();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));

@@ -22,7 +22,9 @@ public class AppDbContext : DbContext
 
     public DbSet<AccountInfo> AccountInfos => Set<AccountInfo>();
     public DbSet<AccountInfoView> AccountInfoViews => Set<AccountInfoView>();
+    
     public DbSet<AuditTrail> AuditTrails => Set<AuditTrail>();
+    public DbSet<DailyEntry> DailyEntries => Set<DailyEntry>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

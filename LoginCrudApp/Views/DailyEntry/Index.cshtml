@@ -1,0 +1,51 @@
+@model IEnumerable<LoginCrudApp.Models.DailyEntry>
+@using Microsoft.AspNetCore.Http
+
+<div class="container mt-4" style="max-width: 600px;">
+
+    <h4>Daily Entries</h4>
+
+    <div class="d-flex gap-3">
+        <div class="flex-fill d-flex justify-content-end align-items-center">
+            <a asp-controller="Dashboard" asp-action="Index" class="btn btn-sm btn-secondary" style="margin: 20px">Back</a>
+        </div>
+    </div>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Nominal</th>
+                <th>Created At</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Name</td>
+                    <td>@item.Nominal</td>
+                    <td>@item.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+
+@if (TempData["CrudMessage"] != null)
+{
+    var statusText = string.Equals(TempData["CrudStatus"]?.ToString(), "success")
+        ? "Success"
+        : "Error";
+    var alertClass = statusText == "Success" ? "alert-success" : "alert-danger";
+
+    <div class="alert @alertClass alert-dismissible fade show rounded-0 position-fixed top-0 start-50 translate-middle-x m-2 shadow"
+         style="z-index: 1080; min-width: 280px; max-width: 90vw;"
+         role="alert">
+        @statusText: @TempData["CrudMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
