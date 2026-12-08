@@ -34,7 +34,7 @@
                         var loggedInUser = Context.Session.GetString("LoggedInUser");
                     }
 
-                    <ul class="navbar-nav justify-content-end align-items-center">
+                    <ul class="navbar-nav justify-content-end align-items-center gap-2">
                         @if (string.IsNullOrEmpty(loggedInUser))
                         {
                             <li class="nav-item">
@@ -43,6 +43,9 @@
                         }
                         else
                         {
+                            <li class="nav-item">
+                                @await Component.InvokeAsync("DailyEntryNotification")
+                            </li>
                             <li class="nav-item">
                                 <span class="nav-link text-muted">@loggedInUser</span>
                             </li>

@@ -1,0 +1,63 @@
+@model LoginCrudApp.Models.DailyEntryNotificationViewModel
+
+<div class="dropdown">
+    <button type="button"
+            class="nav-link btn btn-link position-relative d-inline-flex align-items-center me-2 p-1 text-dark text-decoration-none"
+            data-bs-toggle="dropdown"
+            data-bs-auto-close="outside"
+            aria-expanded="false"
+            title="Daily Entries Notifications"
+            aria-label="Daily Entries Notifications">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2m.995-14.901a1 1 0 1 0-1.99 0A5 5 0 0 0 3 6c0 1.098-.5 6-2 7h14c-1.5-1-2-5.902-2-7 0-2.42-1.72-4.44-4.005-4.901"/>
+        </svg>
+
+        @if (Model.UnreadCount > 0)
+        {
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                  style="font-size: 0.65rem;">
+                @(Model.UnreadCount > 99 ? "99+" : Model.UnreadCount.ToString())
+                <span class="visually-hidden">unread daily entries</span>
+            </span>
+        }
+    </button>
+
+    <div class="dropdown-menu dropdown-menu-end shadow p-2" style="width: 300px; max-width: 90vw;">
+        <div class="d-flex justify-content-between align-items-center px-2 py-1 border-bottom">
+            <span class="fw-semibold small">New Daily Entries</span>
+            <span class="badge bg-secondary rounded-pill">@Model.UnreadCount</span>
+        </div>
+
+        @if (Model.UnreadEntries.Count == 0)
+        {
+            <div class="px-2 py-3 text-center text-muted small">
+                No new entries since last check.
+            </div>
+        }
+        else
+        {
+            <div class="list-group list-group-flush my-1" style="max-height: 240px; overflow-y: auto;">
+                @foreach (var entry in Model.UnreadEntries)
+                {
+                    <div class="list-group-item px-2 py-1 small">
+                        <div class="d-flex justify-content-between fw-semibold">
+                            <span class="text-truncate me-2">#@entry.Id — @entry.Name</span>
+                            <span class="text-nowrap">@entry.Nominal</span>
+                        </div>
+                        <div class="text-muted" style="font-size: 0.75rem;">
+                            @entry.CreatedAt.ToString("yyyy-MM-dd HH:mm")
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+        <div class="border-top pt-2 px-2 d-flex justify-content-end">
+            <a asp-controller="DailyEntry"
+               asp-action="Index"
+               class="btn btn-sm btn-primary w-100">
+                View All &amp; Mark Read
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,82 @@
+@model LoginCrudApp.Models.DailyEntryByDateViewModel
+
+<div class="container mt-4" style="max-width: 900px;">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">Daily Entries by Date</h4>
+        <div class="d-flex gap-2">
+            <a asp-controller="DailyEntry" asp-action="Index" class="btn btn-sm btn-outline-secondary">All Entries</a>
+            <a asp-controller="Dashboard" asp-action="Index" class="btn btn-sm btn-secondary">Back</a>
+        </div>
+    </div>
+
+    <form asp-controller="DailyEntry" asp-action="ByDate" method="get" class="row g-2 align-items-end mb-4">
+        <div class="col-sm-5 col-md-4">
+            <label for="datePicker" class="form-label small fw-semibold">Select Date</label>
+            <input id="datePicker"
+                   name="date"
+                   type="date"
+                   class="form-control"
+                   value="@Model.SelectedDate.ToString("yyyy-MM-dd")"
+                   onchange="this.form.submit()" />
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Filter</button>
+        </div>
+    </form>
+
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6">
+            <div class="card border">
+                <div class="card-body py-2 px-3">
+                    <div class="text-muted small">Total Rows</div>
+                    <div class="fs-5 fw-bold">@Model.EntryCount</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="card border">
+                <div class="card-body py-2 px-3">
+                    <div class="text-muted small">Sum of Nominal</div>
+                    <div class="fs-5 fw-bold">@Model.NominalSum</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Nominal</th>
+                    <th>Created At</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Entries.Count == 0)
+                {
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-3">
+                            No daily entries found for @Model.SelectedDate.ToString("yyyy-MM-dd").
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model.Entries)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td class="text-break">@item.Name</td>
+                            <td>@item.Nominal</td>
+                            <td class="text-nowrap">@item.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>
