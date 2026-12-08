@@ -25,14 +25,33 @@ public class DailyRandomEntryService : BackgroundService
     {
         _logger.LogInformation("DailyRandomEntryService started.");
 
-        var targetTime = new TimeSpan(10, 37, 0); // 10:29:00 WIB
+        var targetTime = new TimeSpan(16, 0, 0);
 
+        var dailyTask = RunDailyAtTargetTimeAsync(targetTime, stoppingToken);
+        var RepeatingTask = RunEveryIntervalAsync(TimeSpan.FromSeconds(180), stoppingToken);
+
+        await Task.WhenAll(dailyTask, RepeatingTask);
+    }
+
+    private async Task RunDailyAtTargetTimeAsync(TimeSpan targetTime, CancellationToken stoppingToken)
+    {
         while (!stoppingToken.IsCancellationRequested)
         {
             var (nextRunWib, delay) = GetNextRunAndDelay(targetTime);
-            _logger.LogInformation("Next DailyRandomEntryService run scheduled at {NextRun} WIB.", nextRunWib);
+            _logger.LogInformation("Next daily DailyRandomEntryService run scheduled at {NextRun} WIB.", nextRunWib);
 
             await Task.Delay(delay, stoppingToken);
+            await InsertRandomEntryAsync(stoppingToken);
+        }
+    }
+
+    private async Task RunEveryIntervalAsync(TimeSpan interval, CancellationToken stoppingToken)
+    {
+        using var timer = new PeriodicTimer(interval);
+
+        while (!stoppingToken.IsCancellationRequested &&
+            await timer.WaitForNextTickAsync(stoppingToken))
+        {
             await InsertRandomEntryAsync(stoppingToken);
         }
     }

@@ -10,35 +10,35 @@
             <a asp-controller="Dashboard" asp-action="Index" class="btn btn-sm btn-secondary" style="margin: 20px">Back</a>
         </div>
     </div>
-
-    <table class="table table-bordered">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Table</th>
-                <th>Row ID</th>
-                <th>By</th>
-                <th>Action</th>
-                <th>Changes</th>
-                <th>Time</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
+    <div class ="table-responsive">
+        <table class="table table-bordered align-middle">
+            <thead>
                 <tr>
-                    <td>@item.Id</td>
-                    <td>@item.AffectedTable</td>
-                    <td>@item.AffectedTableId</td>
-                    <td>@item.performedByName (@item.performedById)</td>
-                    <td>@item.Action</td>
-                    <td>@(string.IsNullOrWhiteSpace(item.Changes) ? "-" : item.Changes)</td>
-                    <td>@item.Timestamp.ToString("yyyy-MM-dd HH:mm")</td>
+                    <th>ID</th>
+                    <th>Table</th>
+                    <th>Row ID</th>
+                    <th>By</th>
+                    <th>Action</th>
+                    <th>Changes</th>
+                    <th>Time</th>
                 </tr>
-            }
-        </tbody>
-    </table>
-
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.AffectedTable</td>
+                        <td>@item.AffectedTableId</td>
+                        <td>@item.performedByName (@item.performedById)</td>
+                        <td>@item.Action</td>
+                        <td class="text-break">@(string.IsNullOrWhiteSpace(item.Changes) ? "-" : item.Changes)</td>
+                        <td>@item.Timestamp.ToString("yyyy-MM-dd HH:mm")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 </div>
 
 @if (TempData["CrudMessage"] != null)

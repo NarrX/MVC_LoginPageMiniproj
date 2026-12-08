@@ -6,6 +6,12 @@
     <h4>Daily Entries</h4>
 
     <div class="d-flex gap-3">
+        <div class="flex-fill d-flex justify-content-start align-items-center">
+            <form asp-controller="DailyEntry" asp-action="DeleteAll" method="post" style="display:inline;">
+             @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-danger">Delete All</button>
+            </form>
+        </div>
         <div class="flex-fill d-flex justify-content-end align-items-center">
             <a asp-controller="Dashboard" asp-action="Index" class="btn btn-sm btn-secondary" style="margin: 20px">Back</a>
         </div>
