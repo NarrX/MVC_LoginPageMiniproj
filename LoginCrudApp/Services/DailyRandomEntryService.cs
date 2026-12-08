@@ -7,6 +7,9 @@ public class DailyRandomEntryService : BackgroundService
 {
     private const string RandomChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
+    private static readonly TimeZoneInfo JakartaTimeZone =
+        TimeZoneInfo.FindSystemTimeZoneById("Asia/Jakarta");
+
     private readonly IServiceScopeFactory _scopeFactory;
     private readonly ILogger<DailyRandomEntryService> _logger;
 
@@ -22,28 +25,33 @@ public class DailyRandomEntryService : BackgroundService
     {
         _logger.LogInformation("DailyRandomEntryService started.");
 
-        var targetTime = new TimeSpan(0, 41, 0);
+        var targetTime = new TimeSpan(10, 37, 0); // 10:29:00 WIB
 
-        var now = DateTime.Now;
-        var nextRun = now.Date + targetTime;
-        if (nextRun <= now)
+        while (!stoppingToken.IsCancellationRequested)
         {
-            nextRun = nextRun.AddDays(1);
-        }
+            var (nextRunWib, delay) = GetNextRunAndDelay(targetTime);
+            _logger.LogInformation("Next DailyRandomEntryService run scheduled at {NextRun} WIB.", nextRunWib);
 
-        var initialDelay = nextRun - now;
-        _logger.LogInformation("Next DailyRandomEntryService run scheduled at {NextRun}.", nextRun);
-
-        await Task.Delay(initialDelay, stoppingToken);
-        await InsertRandomEntryAsync(stoppingToken);
-
-        using var timer = new PeriodicTimer(TimeSpan.FromHours(24));
-
-        while (!stoppingToken.IsCancellationRequested &&
-            await timer.WaitForNextTickAsync(stoppingToken))
-        {
+            await Task.Delay(delay, stoppingToken);
             await InsertRandomEntryAsync(stoppingToken);
         }
+    }
+
+    private static DateTime GetJakartaNow() =>
+        TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, JakartaTimeZone);
+
+    private static (DateTime NextRunWib, TimeSpan Delay) GetNextRunAndDelay(TimeSpan targetTime)
+    {
+        var nowWib = GetJakartaNow();
+        var nextRunWib = nowWib.Date + targetTime;
+
+        if (nextRunWib <= nowWib)
+        {
+            nextRunWib = nextRunWib.AddDays(1);
+        }
+
+        var delay = nextRunWib - nowWib;
+        return (nextRunWib, delay > TimeSpan.Zero ? delay : TimeSpan.Zero);
     }
 
     private static string GenerateRandomString(int length = 8)
@@ -67,7 +75,8 @@ public class DailyRandomEntryService : BackgroundService
             var entry = new DailyEntry
             {
                 Name = GenerateRandomString(8),
-                Nominal = Random.Shared.Next(0, 10001)
+                Nominal = Random.Shared.Next(0, 10001),
+                CreatedAt = GetJakartaNow()
             };
 
             dbContext.DailyEntries.Add(entry);

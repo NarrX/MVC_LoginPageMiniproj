@@ -12,5 +12,5 @@ public class DailyEntry
 
     public int Nominal { get; set; }
 
-    public DateTime CreatedAt { get; set; } = DateTime.Now;
+    public DateTime CreatedAt { get; set; }
 }
